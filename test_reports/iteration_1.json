@@ -1,0 +1,74 @@
+{
+  "summary": "Initial generate-mode testing of Propz Platform. Tested all major features: homepage, listings, project detail, OTP auth, shortlist, compare, site visits, admin CRM. Fixed 3 bugs: MongoDB ObjectId serialization in site-visit endpoint, SelectItem empty value error in ListingsPage and AdminLeads (crashes the listings and leads pages).",
+  "mode": "generate",
+  "baseline_commit": "4b85e43134ad0f76608d17eca27cd9a33bb55781",
+  "head_commit": "fcd897ffdb044494811fd7e973e17d9f74b9b2b1",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/user/site-visits",
+        "issue": "MongoDB ObjectId serialization error (500) when returning site visit response - FIXED by calling visit.pop('_id', None) before return",
+        "priority": "CRITICAL"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "ListingsPage.jsx",
+        "issue": "SelectItem with value='' (empty string) causes React runtime crash on listings page: '<Select.Item /> must have a value prop that is not an empty string'. FIXED by replacing empty string values with 'all' sentinel and mapping in onValueChange handler.",
+        "selector": "[data-testid='area-filter'], [data-testid='type-filter'], [data-testid='status-filter']",
+        "priority": "CRITICAL"
+      },
+      {
+        "component": "AdminLeads.jsx",
+        "issue": "Same SelectItem empty value issue in admin leads status and source filters. FIXED.",
+        "selector": "[data-testid='status-filter'], [data-testid='source-filter']",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "regression_results": {
+    "total_specs": 4,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specs_created": [
+    "/app/tests/e2e/core-flows.spec.ts",
+    "/app/tests/e2e/auth-and-project.spec.ts",
+    "/app/tests/e2e/admin-flows.spec.ts",
+    "/app/tests/e2e/features.spec.ts",
+    "/app/tests/e2e/golden-path.spec.ts"
+  ],
+  "specs_updated": [],
+  "quarantined_tests": [],
+  "test_report_links": [
+    "/app/backend/tests/test_auth.py",
+    "/app/backend/tests/test_projects.py",
+    "/app/backend/tests/test_admin.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "FIXED: Site visit POST endpoint returned 520 (MongoDB ObjectId serialization) - now returns properly.",
+    "FIXED: ListingsPage SelectItem empty string values caused React runtime crash on /listings - fixed by using 'all' sentinel values.",
+    "FIXED: AdminLeads page has same SelectItem empty string issue - fixed."
+  ],
+  "updated_files": [
+    "/app/backend/server.py",
+    "/app/frontend/src/pages/ListingsPage.jsx",
+    "/app/frontend/src/pages/admin/AdminLeads.jsx"
+  ],
+  "success_rate": {
+    "backend": "100% (26/26 tests passing)",
+    "frontend": "100% (37/37 tests passing)"
+  },
+  "seed_data_creation": "No seed data created for testing - using existing 15 seeded projects and test phone numbers",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All 4 spec files created: core-flows (homepage+listings), auth-and-project (OTP auth + project detail), admin-flows (admin login+dashboard+projects+leads), features (shortlist+compare+site-visits), golden-path (E2E journeys). The app is working with demo OTP code 123456. Twilio is MOCKED (returns demo code), Google Maps is MOCKED (placeholder). Admin credentials: admin@propz.in / Propz@2026. OTP demo code: 123456. Baseline commit saved.",
+  "rca_of_issue": "1. Site visit 500 error: FastAPI's jsonable_encoder failed to serialize MongoDB's ObjectId injected by motor after insert_one(). Fix: pop _id from dict before returning. 2. Listings/AdminLeads crash: Radix UI's Select.Item requires non-empty value prop. Empty strings '' were used as 'all' placeholder values. Fix: replace value='' with value='all' and map back to '' in onValueChange."
+}
