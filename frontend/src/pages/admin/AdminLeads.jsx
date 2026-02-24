@@ -267,12 +267,12 @@ export const AdminLeads = () => {
               />
             </div>
 
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val === "all" ? "" : val)}>
               <SelectTrigger className="w-40 h-12 bg-white" data-testid="status-filter">
                 <SelectValue placeholder="All Status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Status</SelectItem>
+                <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="new">New</SelectItem>
                 <SelectItem value="contacted">Contacted</SelectItem>
                 <SelectItem value="qualified">Qualified</SelectItem>
@@ -281,12 +281,12 @@ export const AdminLeads = () => {
               </SelectContent>
             </Select>
 
-            <Select value={sourceFilter} onValueChange={setSourceFilter}>
+            <Select value={sourceFilter} onValueChange={(val) => setSourceFilter(val === "all" ? "" : val)}>
               <SelectTrigger className="w-40 h-12 bg-white" data-testid="source-filter">
                 <SelectValue placeholder="All Sources" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Sources</SelectItem>
+                <SelectItem value="all">All Sources</SelectItem>
                 <SelectItem value="whatsapp">WhatsApp</SelectItem>
                 <SelectItem value="site_visit">Site Visit</SelectItem>
                 <SelectItem value="form">Form</SelectItem>
