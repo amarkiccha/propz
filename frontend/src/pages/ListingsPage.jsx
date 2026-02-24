@@ -142,12 +142,12 @@ export const ListingsPage = () => {
         <label className="font-body text-sm font-medium text-propz-charcoal mb-2 block">
           Location
         </label>
-        <Select value={selectedArea} onValueChange={setSelectedArea}>
+        <Select value={selectedArea} onValueChange={(val) => setSelectedArea(val === "all" ? "" : val)}>
           <SelectTrigger className="h-12 bg-white" data-testid="area-filter">
             <SelectValue placeholder="All Locations" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Locations</SelectItem>
+            <SelectItem value="all">All Locations</SelectItem>
             {areas.map((a) => (
               <SelectItem key={a} value={a}>
                 {a}
@@ -162,12 +162,12 @@ export const ListingsPage = () => {
         <label className="font-body text-sm font-medium text-propz-charcoal mb-2 block">
           Property Type
         </label>
-        <Select value={selectedType} onValueChange={setSelectedType}>
+        <Select value={selectedType} onValueChange={(val) => setSelectedType(val === "all" ? "" : val)}>
           <SelectTrigger className="h-12 bg-white" data-testid="type-filter">
             <SelectValue placeholder="All Types" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Types</SelectItem>
+            <SelectItem value="all">All Types</SelectItem>
             <SelectItem value="Apartment">Apartments</SelectItem>
             <SelectItem value="Villa">Villas</SelectItem>
             <SelectItem value="Plot">Plots</SelectItem>
@@ -180,12 +180,12 @@ export const ListingsPage = () => {
         <label className="font-body text-sm font-medium text-propz-charcoal mb-2 block">
           Status
         </label>
-        <Select value={selectedStatus} onValueChange={setSelectedStatus}>
+        <Select value={selectedStatus} onValueChange={(val) => setSelectedStatus(val === "all" ? "" : val)}>
           <SelectTrigger className="h-12 bg-white" data-testid="status-filter">
             <SelectValue placeholder="All Status" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Status</SelectItem>
+            <SelectItem value="all">All Status</SelectItem>
             <SelectItem value="Ready to Move">Ready to Move</SelectItem>
             <SelectItem value="Under Construction">Under Construction</SelectItem>
             <SelectItem value="Upcoming">Upcoming</SelectItem>
