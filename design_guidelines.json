@@ -1,0 +1,150 @@
+{
+  "identity": {
+    "name": "Propz Platform",
+    "tone": "Luxury, Trustworthy, Exclusive, Grounded",
+    "persona": "The Modern Heritage Broker - sophisticated, knowledgeable, digital-first but human-centric.",
+    "theme": "light"
+  },
+  "typography": {
+    "headings": {
+      "family": "Playfair Display, serif",
+      "weights": ["400", "600", "700"],
+      "usage": "All section titles, hero headlines, and major calls to action. Use italic variants for emphasis."
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Paragraphs, UI labels, buttons, navigational elements."
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl tracking-tight leading-tight",
+      "h2": "text-4xl md:text-5xl tracking-tight",
+      "h3": "text-2xl md:text-3xl",
+      "p": "text-base md:text-lg leading-relaxed text-muted-foreground",
+      "label": "text-sm uppercase tracking-widest font-semibold"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": "#6E0901",
+      "primary_foreground": "#FFFFFF",
+      "background": "#F5F5DC",
+      "foreground": "#2A2A2A",
+      "card": "#FAF9F6",
+      "card_foreground": "#2A2A2A",
+      "accent": "#D4AF37",
+      "accent_foreground": "#FFFFFF",
+      "muted": "#E5E5D8",
+      "muted_foreground": "#666660",
+      "border": "#E5E5D8",
+      "input": "#E5E5D8"
+    },
+    "usage_rules": {
+      "primary": "Use for primary CTA buttons, active states, and key brand highlights. Do not overuse.",
+      "background": "The warm beige (#F5F5DC) is the canvas. Avoid pure white backgrounds unless for specific high-contrast cards.",
+      "text": "Never use pure black (#000000). Use Dark Charcoal (#2A2A2A) for high contrast text.",
+      "gradients": "Avoid gradients. Use solid, rich colors or subtle textures (noise/grain).",
+      "borders": "Use subtle borders (#E5E5D8) for structure, or Gold (#D4AF37) for premium highlights."
+    }
+  },
+  "layout_strategies": {
+    "container": "max-w-7xl mx-auto px-4 md:px-8",
+    "spacing": "Generous spacing. Use py-20 or py-24 for section vertical padding.",
+    "grid_system": "Use 'Bento' grids for features. Asymmetric layouts are preferred over rigid symmetry.",
+    "sections": {
+      "hero": {
+        "structure": "Full-screen or 90vh height. Immersive background image with overlay text. Bottom-aligned stats strip.",
+        "elements": ["Brand Title", "Location Tag", "Key USPs (Acres, Units)", "Enquire Button"]
+      },
+      "stats_strip": {
+        "structure": "Horizontal strip, glassmorphism or solid primary color. Icons + Data points.",
+        "style": "High contrast, divides Hero from content."
+      },
+      "project_overview": {
+        "structure": "Split layout: Text description (Sticky) + Visuals/Highlights (Scrollable) or Standard 2-column.",
+        "typography": "Large, editorial style intro text."
+      },
+      "unit_configuration": {
+        "structure": "Clean list or table view. Focus on readable data (Sq.ft, Price).",
+        "interaction": "Tabs for 2BHK, 3BHK, etc."
+      },
+      "amenities": {
+        "structure": "Grid of cards with icons or small images.",
+        "style": "Minimalist, icon-driven."
+      },
+      "gallery": {
+        "structure": "Masonry grid or large carousel. Focus on high-quality visuals."
+      },
+      "location": {
+        "structure": "Map embed (Left) + Proximity List (Right).",
+        "style": "Functional, clear distances."
+      }
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#6E0901] text-white hover:bg-[#5a0701] rounded-none or slightly rounded (2px). Text uppercase tracking-widest.",
+      "secondary": "border border-[#6E0901] text-[#6E0901] hover:bg-[#6E0901] hover:text-white bg-transparent.",
+      "ghost": "text-[#6E0901] hover:bg-[#6E0901]/10."
+    },
+    "cards": {
+      "style": "Flat or subtle shadow. Background #FAF9F6. Border radius 24px+ as requested, or sharp for a more brutalist luxury look. Given the prompt asks for rounded 24px+, stick to that.",
+      "hover": "Slight lift, deepening shadow."
+    },
+    "navigation": {
+      "style": "Sticky top. Glass background (blur) or Solid Beige. Logo Left, Links Center, Actions Right.",
+      "mobile": "Bottom nav for quick actions + Hamburger for full menu."
+    },
+    "forms": {
+      "style": "Minimalist inputs. Underline style or flat light background. Sharp focus states.",
+      "lead_capture": "Sticky drawer or prominent section with 'Enquire Now' CTA."
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay on background to simulate paper/premium feel.",
+    "motion": "Scroll-triggered reveals (fade-up). Parallax on hero images.",
+    "icons": "Lucide React (Stroke width 1.5px). Elegant and thin.",
+    "shadows": "Soft, diffuse shadows for depth. 'shadow-[0_8px_30px_rgb(0,0,0,0.04)]'."
+  },
+  "media_assets": {
+    "image_style": "High dynamic range, warm toning, architectural focus. No distorted wide angles.",
+    "placeholders": {
+      "hero_bg": "https://images.unsplash.com/photo-1758193431393-0aead94a6a1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBtb2Rlcm4lMjBhcGFydG1lbnQlMjBleHRlcmlvciUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzE5MjkxNjh8MA&ixlib=rb-4.1.0&q=85",
+      "exterior_1": "https://images.unsplash.com/photo-1758448617677-2f8bebc56d9e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBtb2Rlcm4lMjBhcGFydG1lbnQlMjBleHRlcmlvciUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzE5MjkxNjh8MA&ixlib=rb-4.1.0&q=85",
+      "exterior_2": "https://images.unsplash.com/photo-1771466883495-a65f9aedf39a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBtb2Rlcm4lMjBhcGFydG1lbnQlMjBleHRlcmlvciUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzE5MjkxNjh8MA&ixlib=rb-4.1.0&q=85",
+      "interior_living": "https://images.unsplash.com/photo-1768144092684-c1a5dd6c7aad?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBsaXZpbmclMjByb29tJTIwaW50ZXJpb3IlMjBiZWlnZSUyMHdhcm0lMjBsaWdodGluZ3xlbnwwfHx8fDE3NzE5MjkxNzB8MA&ixlib=rb-4.1.0&q=85",
+      "interior_bedroom": "https://images.unsplash.com/photo-1757924461488-ef9ad0670978?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBsaXZpbmclMjByb29tJTIwaW50ZXJpb3IlMjBiZWlnZSUyMHdhcm0lMjBsaWdodGluZ3xlbnwwfHx8fDE3NzE5MjkxNzB8MA&ixlib=rb-4.1.0&q=85",
+      "amenity_pool": "https://images.unsplash.com/photo-1601630164609-af849e05b776?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBtb2Rlcm4lMjBhcGFydG1lbnQlMjBleHRlcmlvciUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzE5MjkxNjh8MA&ixlib=rb-4.1.0&q=85",
+      "city_skyline": "https://images.pexels.com/photos/18108295/pexels-photo-18108295.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "libraries": {
+    "icons": "lucide-react",
+    "animation": "framer-motion",
+    "maps": "react-map-gl (or iframe for MVP)",
+    "ui_components": "shadcn/ui (customized)",
+    "toast": "sonner"
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' and 'framer-motion' if not present.",
+    "Update 'tailwind.config.js' to include the specific fonts (Playfair Display, Manrope) and colors.",
+    "Create a 'ProjectDetail' page that exactly mimics the structure: Hero -> Stats -> Overview -> Unit Config -> Amenities -> Gallery -> Location -> Footer.",
+    "Use the '#F5F5DC' background color globally in 'index.css' to set the tone.",
+    "Implement the Lead Capture form as a sticky element or floating button on mobile.",
+    "Ensure the 'Get Price' button in Unit Config triggers a modal/form for lead generation.",
+    "Use high-quality placeholder images provided in 'media_assets'."
+  ],
+  "universal_guidelines": [
+    "You tend to converge toward generic outputs. Avoid this.",
+    "Dark colors look good when used independently without gradients.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "Do NOT apply universal transition (transition: all).",
+    "Do NOT center align the app container.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive elements MUST include 'data-testid' attribute.",
+    "Use 'sonner' for toasts.",
+    "Components MUST use named exports."
+  ]
+}
