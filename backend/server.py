@@ -650,6 +650,8 @@ async def create_site_visit(visit_data: SiteVisitCreate, user: dict = Depends(re
         lead_data["updated_at"] = lead_data["updated_at"].isoformat()
         await db.leads.insert_one(lead_data)
     
+    # Remove MongoDB _id before returning
+    visit.pop("_id", None)
     return {"message": "Site visit scheduled", "visit": visit}
 
 @api_router.delete("/user/site-visits/{visit_id}")
