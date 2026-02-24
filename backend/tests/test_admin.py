@@ -106,8 +106,10 @@ def test_site_visit_create_and_get(auth_client):
     })
     assert resp.status_code in [200, 201]
     data = resp.json()
-    assert "visit_id" in data
-    visit_id = data["visit_id"]
+    # API returns {"message": "...", "visit": {...}}
+    visit_data = data.get("visit", data)
+    assert "visit_id" in visit_data
+    visit_id = visit_data["visit_id"]
     
     # Get visits
     resp = auth_client.get(f"{BASE_URL}/api/user/site-visits")
